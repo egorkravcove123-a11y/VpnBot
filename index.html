@@ -1,93 +1,140 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <title>VpnBot — быстрый и безопасный VPN</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0f1220;color:#fff;scroll-behavior:smooth}
-    header{position:fixed;top:0;left:0;right:0;background:rgba(15,18,32,.9);backdrop-filter:blur(10px);padding:18px 40px;display:flex;justify-content:space-between;align-items:center;z-index:100}
-    nav a{color:#fff;margin-left:22px;text-decoration:none;font-weight:600;opacity:.9}
-    nav a:hover{opacity:1;color:#7aa2ff}
-    section{padding:120px 40px;min-height:100vh}
-    .hero{text-align:center}
-    .hero h1{font-size:52px;margin-bottom:20px}
-    .hero p{font-size:20px;opacity:.9;max-width:720px;margin:0 auto 40px}
-    .btn{display:inline-block;padding:18px 36px;background:#5865f2;color:#fff;border-radius:16px;text-decoration:none;font-size:18px;font-weight:700}
-    .btn:hover{background:#6f7cff}
+<meta charset="UTF-8">
+<title>Digital Hub by VpnBot</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0f1a;
+  --card:#151a2e;
+  --accent:#5f7cff;
+  --accent2:#2aabee;
+  --text:#ffffff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',sans-serif;background:radial-gradient(circle at top,var(--card),var(--bg));color:var(--text)}
 
-    .about{max-width:1000px;margin:0 auto}
-    .about h2{text-align:center;font-size:44px;margin-bottom:20px}
-    .about p{text-align:center;font-size:18px;opacity:.9;max-width:800px;margin:0 auto}
-    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px;margin-top:60px}
-    .card{background:#181c32;padding:32px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-    .card h3{margin-top:0;font-size:22px}
-    .card p{opacity:.9;line-height:1.6}
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(11,15,26,.85);backdrop-filter:blur(12px);padding:18px 40px;display:flex;justify-content:space-between;align-items:center}
+header strong{font-size:20px}
+nav a{margin-left:24px;color:#fff;text-decoration:none;font-weight:600;opacity:.85}
+nav a:hover{opacity:1;color:var(--accent)}
 
-    .support{text-align:center}
-    .support h2{font-size:46px;margin-bottom:20px}
-    .support p{font-size:20px;opacity:.9;margin-bottom:50px}
-    .tg-box{display:inline-block;background:linear-gradient(135deg,#2aabee,#1e8fd6);padding:30px 44px;border-radius:26px;box-shadow:0 25px 50px rgba(0,0,0,.45);transition:.3s}
-    .tg-box:hover{transform:translateY(-8px) scale(1.03)}
-    .tg-box a{color:#fff;text-decoration:none;font-size:26px;font-weight:800;display:flex;align-items:center;gap:16px}
+section{padding:120px 40px;min-height:100vh}
+.container{max-width:1200px;margin:0 auto}
 
-    footer{text-align:center;padding:30px;opacity:.6}
-    @media(max-width:600px){
-      header{padding:16px 20px}
-      .hero h1{font-size:40px}
-    }
-  </style>
+.hero{text-align:center;display:flex;align-items:center;justify-content:center}
+.hero h1{font-size:58px;font-weight:800;margin-bottom:20px}
+.hero p{font-size:20px;opacity:.9;max-width:760px;margin:0 auto 40px}
+.hero-actions{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.btn{padding:18px 34px;border-radius:16px;font-weight:700;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--accent),#7f92ff);box-shadow:0 20px 50px rgba(95,124,255,.35);transition:.3s}
+.btn.alt{background:linear-gradient(135deg,var(--accent2),#3fc1ff)}
+.btn:hover{transform:translateY(-6px) scale(1.04)}
+
+.about h2,.services h2,.free h2,.support h2{font-size:44px;text-align:center;margin-bottom:20px}
+.about p,.services p,.free p,.support p{text-align:center;font-size:18px;opacity:.85;max-width:800px;margin:0 auto}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px;margin-top:60px}
+.card{background:linear-gradient(180deg,#1a2040,#12162a);border-radius:24px;padding:32px;box-shadow:0 25px 60px rgba(0,0,0,.4);transition:.4s}
+.card:hover{transform:translateY(-10px)}
+.card h3{margin-top:0}
+.card span{font-size:34px}
+
+.services .card{position:relative;overflow:hidden}
+.services .card::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent,rgba(255,255,255,.08),transparent);transform:translateX(-100%)}
+.services .card:hover::after{animation:shine 1.2s}
+@keyframes shine{to{transform:translateX(100%)}}
+
+.free .card{border:1px dashed rgba(255,255,255,.2)}
+
+.support-box{margin-top:50px;display:flex;justify-content:center}
+.tg-box{padding:28px 44px;border-radius:28px;background:linear-gradient(135deg,#2aabee,#1e8fd6);box-shadow:0 30px 60px rgba(42,171,238,.45);transition:.35s}
+.tg-box a{color:#fff;text-decoration:none;font-size:26px;font-weight:800;display:flex;align-items:center;gap:16px}
+.tg-box:hover{transform:translateY(-8px) scale(1.05)}
+
+footer{text-align:center;padding:40px;opacity:.6}
+
+@media(max-width:700px){
+  header{padding:16px 20px}
+  .hero h1{font-size:40px}
+}
+</style>
 </head>
 <body>
 
 <header>
-  <div><strong>VpnBot</strong></div>
+  <strong>Digital Hub</strong>
   <nav>
     <a href="#home">Главная</a>
     <a href="#about">О нас</a>
+    <a href="#services">Услуги</a>
+    <a href="#free">Бесплатно</a>
     <a href="#support">Поддержка</a>
   </nav>
 </header>
 
 <section id="home" class="hero">
-  <h1>VPN нового поколения</h1>
-  <p>VpnBot — быстрый, стабильный и безопасный VPN, который работает прямо в Telegram. Подключение в один клик без лишних приложений.</p>
-  <a class="btn" href="https://t.me/tutovpn" target="_blank">Купить VPN в Telegram</a>
+  <div class="container">
+    <h1>Экосистема цифровых сервисов</h1>
+    <p>Единое пространство с ботами, каналами, полезными инструментами, подарками и сервисами. Всё просто, красиво и удобно.</p>
+    <div class="hero-actions">
+      <a class="btn" href="https://t.me/tutovpn" target="_blank">Наш Telegram‑канал</a>
+      <a class="btn alt" href="#free">Получить подарок</a>
+    </div>
+  </div>
 </section>
 
-<section id="about">
-  <div class="about">
-    <h2>Почему выбирают VpnBot</h2>
-    <p>Мы сделали VPN максимально простым и надёжным. Никаких сложных настроек — только скорость, безопасность и удобство.</p>
-
+<section id="about" class="about">
+  <div class="container">
+    <h2>О проекте</h2>
+    <p>Этот сайт — не просто витрина, а живой цифровой хаб. Здесь собраны полезные сервисы, инструменты, подарки и возможности для пользователей Telegram.</p>
     <div class="cards">
-      <div class="card">
-        <h3>🚀 Высокая скорость</h3>
-        <p>Оптимизированные сервера обеспечивают стабильное соединение для стриминга, игр и работы.</p>
-      </div>
-      <div class="card">
-        <h3>🔒 Полная конфиденциальность</h3>
-        <p>Мы не ведём логи и используем современные протоколы шифрования для защиты ваших данных.</p>
-      </div>
-      <div class="card">
-        <h3>🤖 Удобство Telegram</h3>
-        <p>Всё управление VPN происходит через Telegram-бота — быстро, понятно и привычно.</p>
-      </div>
+      <div class="card"><span>🧠</span><h3>Идея</h3><p>Объединить полезные продукты в одном удобном пространстве.</p></div>
+      <div class="card"><span>⚙️</span><h3>Подход</h3><p>Простота, эстетика, автоматизация и забота о пользователе.</p></div>
+      <div class="card"><span>🚀</span><h3>Развитие</h3><p>Проект постоянно дополняется новыми сервисами и возможностями.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="services">
+  <div class="container">
+    <h2>Платные сервисы</h2>
+    <p>Дополнительные инструменты и услуги для тех, кто хочет больше возможностей.</p>
+    <div class="cards">
+      <div class="card"><span>🤖</span><h3>Telegram‑боты</h3><p>Индивидуальные боты под задачи бизнеса и сообществ.</p></div>
+      <div class="card"><span>📈</span><h3>Продвижение</h3><p>Размещение и реклама в Telegram‑экосистеме.</p></div>
+      <div class="card"><span>🛠</span><h3>Цифровые инструменты</h3><p>Автоматизация, подписки, закрытые функции.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="free" class="free">
+  <div class="container">
+    <h2>Бесплатно и подарки</h2>
+    <p>Мы регулярно дарим полезные вещи и открываем бесплатный доступ.</p>
+    <div class="cards">
+      <div class="card"><span>🎁</span><h3>Бонусы</h3><p>Подарки за подписку и активность.</p></div>
+      <div class="card"><span>📚</span><h3>Полезные материалы</h3><p>Гайды, инструкции и чек‑листы.</p></div>
+      <div class="card"><span>🎟</span><h3>Акции</h3><p>Временный бесплатный доступ к сервисам.</p></div>
     </div>
   </div>
 </section>
 
 <section id="support" class="support">
-  <h2>Поддержка 24/7</h2>
-  <p>Если у вас есть вопросы или возникли трудности — наша команда поддержки всегда на связи.</p>
-
-  <div class="tg-box">
-    <a href="https://t.me/helppVpnBot_bot" target="_blank">✈️ @helppVpnBot_bot</a>
+  <div class="container">
+    <h2>Поддержка</h2>
+    <p>Мы всегда на связи и готовы помочь.</p>
+    <div class="support-box">
+      <div class="tg-box">
+        <a href="https://t.me/helppVpnBot_bot" target="_blank">✈️ @helppVpnBot_bot</a>
+      </div>
+    </div>
   </div>
 </section>
 
-<footer>© 2026 VpnBot. Все права защищены.</footer>
+<footer>© 2026 Digital Hub. Все права защищены.</footer>
 
 </body>
 </html>
